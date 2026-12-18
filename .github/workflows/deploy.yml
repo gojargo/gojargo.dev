@@ -1,15 +1,13 @@
 name: Deploy
 
 # Builds gojargo.dev from this repo (site) + gojargo/jargo (docs/) and publishes
-# it to GitHub Pages. Runs on push, on demand, and when jargo's docs change
-# (jargo's notify-site workflow sends a repository_dispatch "jargo-docs"), and
-# daily so the GitHub star count in the header stays current.
+# it to GitHub Pages. Runs on push, on demand, and daily, which picks up the
+# docs merged to jargo's main and keeps the GitHub star count in the header
+# current.
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [jargo-docs]
   schedule:
     - cron: "17 5 * * *"
 
