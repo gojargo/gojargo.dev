@@ -47,7 +47,12 @@ function walk(dir) {
   });
 }
 
-const files = walk(src).map((abs) => posix.normalize(relative(src, abs).split('\\').join('/')));
+// Archived release notes are read on GitHub, where the Changelog link points.
+const SKIP = 'changelogs/';
+
+const files = walk(src)
+  .map((abs) => posix.normalize(relative(src, abs).split('\\').join('/')))
+  .filter((file) => !file.startsWith(SKIP));
 const known = new Set(files);
 
 /** docs-relative source path ("concepts/_index.md") → site route ("/docs/concepts/"). */
